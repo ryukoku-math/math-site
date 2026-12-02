@@ -43,8 +43,9 @@ const topics = [
 ];
 
 const openCampusDates = [
-  { key: "summer", label: "夏のオープンキャンパス", dates: "8/1（土）・8/2（日）・8/22（土）・8/23（日）" },
+  { key: "spring", label: "春のオープンキャンパス", dates: "2027年3月21日（日）" },
   { key: "autumn", label: "秋のオープンキャンパス", dates: "9/20（日）" },
+  { key: "summer", label: "夏のオープンキャンパス", dates: "8/1（土）・8/2（日）・8/22（土）・8/23（日）" },
 ];
 
 // 開催済みの日程。ここに追記すると該当日付に取り消し線が付く。
@@ -171,7 +172,7 @@ const news = (await getCollection("docs"))
       </section>
 
       <section id="open-campus" aria-labelledby="open-campus-heading">
-        <h2 id="open-campus-heading" class="section-heading">2026 オープンキャンパス</h2>
+        <h2 id="open-campus-heading" class="section-heading">オープンキャンパス</h2>
         {
           openCampusDates.map((season) => (
             <p class={`oc-dates oc-dates--${season.key}`}>
@@ -185,7 +186,6 @@ const news = (await getCollection("docs"))
             </p>
           ))
         }
-        <p class="oc-next">次回は春、2027年3月中旬ごろに開催予定です。</p>
       </section>
 
 
@@ -419,6 +419,10 @@ const news = (await getCollection("docs"))
     font-size: 1rem;
     margin: 0 0 0.4rem;
   }
+  /* 春は夏・秋と見分けがつくよう緑系に */
+  .oc-dates--spring {
+    color: #15803d;
+  }
   .oc-dates--summer {
     color: var(--blume-accent);
   }
@@ -426,15 +430,6 @@ const news = (await getCollection("docs"))
   .oc-dates--autumn {
     color: #b45309;
   }
-  /* 全日程終了後の次回開催予告。日程が確定したらoc-datesの行に差し替える */
-  .oc-next {
-    font-family: var(--blume-font-display);
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--blume-muted-foreground, #6b6660);
-    margin: 0;
-  }
-
   /* 開催済みの日程: 取り消し線 + トーンダウンで終了が分かるようにする */
   .oc-done {
     text-decoration-thickness: 1px;
